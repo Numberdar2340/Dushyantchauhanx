@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #fefaf4;
+    --bg-surface: #ffffff;
+    --text-primary: #101010;
+    --text-muted: #52525b;
+    --accent-blue: #0038cc;
+    --accent-yellow: #ffd426;
+  }
+
+  .dark {
+    --bg-canvas: #101010;
+    --bg-surface: #18181b;
+    --text-primary: #fafafa;
+    --text-muted: #a1a1aa;
+  }
+
+  html {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature neo-brutalist hard offset shadows matching sarthakgoswami.com */
+.brutal-shadow-blue {
+  box-shadow: 4px 4px 0px 0px #0038cc;
+}
+
+.brutal-shadow-blue-lg {
+  box-shadow: 6px 6px 0px 0px #0038cc;
+}
+
+.brutal-shadow-yellow {
+  box-shadow: 5px 5px 0px 0px #ffd426;
+}
+
+.brutal-shadow-dark {
+  box-shadow: 4px 4px 0px 0px #101010;
+}
+
+.dark .brutal-shadow-blue {
+  box-shadow: 4px 4px 0px 0px #2563eb;
+}
+
+.dark .brutal-shadow-blue-lg {
+  box-shadow: 6px 6px 0px 0px #2563eb;
+}
+
+/* Smooth hero portrait fade at edges into the hero canvas */
+.hero-portrait-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 84% at 50% 44%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.72) 74%,
+    rgba(0, 0, 0, 0) 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 84% at 50% 44%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.72) 74%,
+    rgba(0, 0, 0, 0) 98%
+  );
+}
+
+/* Infinite marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly for horizontal popular video rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
